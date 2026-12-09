@@ -23,20 +23,20 @@ export function normalizePerpPair(raw: string): string {
   const slash = s.indexOf("/");
   if (slash >= 0) {
     // Quote/settle live after the first "/": "HYPE/USD:USD", "HYPE/USDC:USDC",
-    // "HYPE/USDC", "XYZ-SNDK/USDC:USDC" — the base is everything before it.
-    base = s.slice(0, slash);
+    // "HYPE/USDC", "XYZ-SNDK/USDC:USDC" - the base is everything before it.
+    base = s.slice(0, slash).trim().toUpperCase();
   } else if (s.includes(":")) {
     // No "/", so a ":" is the HIP-3 dex separator, not a settle marker:
     // "xyz:SNDK" -> dex "xyz", coin "SNDK" -> canonical base "XYZ-SNDK".
-    base = s.replace(":", "-");
+    base = s.replace(":", "-").trim().toUpperCase();
   } else {
-    // Bare coin or URL slug: "HYPE", "BTC-USD".
-    base = s;
+    // Bare coin or URL slug: "HYPE", "BTC-USD", "XYZ-SNDK".
+    // Only strip trailing "-USD"/"-USDC" when the input isn't already a "<DEX>-<COIN>" pair.
+    base = s.trim().toUpperCase();
+    if (!/^(XYZ|PARA|IO|MKTS)-/.test(base)) {
+      base = base.replace(/-USDC?$/, "");
+    }
   }
-  base = base.trim().toUpperCase();
-  // A trailing "-USD"/"-USDC" on a slug base is a quote, not part of the coin
-  // ("BTC-USD" -> "BTC"). A HIP-3 dex prefix ("XYZ-...") is never stripped.
-  if (!base.startsWith("XYZ-")) base = base.replace(/-USDC?$/, "");
   return `${base}/USDC:USDC`;
 }
 
