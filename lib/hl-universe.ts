@@ -12,6 +12,11 @@ const TTL_MS = 5 * 60 * 1000;
 
 let cache: { at: number; pairs: Set<string> } | null = null;
 
+/** Clear the cached universe snapshot (for deterministic unit tests). */
+export function resetHlPairsCache(): void {
+  cache = null;
+}
+
 async function post(body: unknown): Promise<unknown> {
   const r = await fetch(HL_INFO, {
     method: "POST",
@@ -43,11 +48,28 @@ export async function liveHlPairs(): Promise<Set<string>> {
       if (!d?.name) continue;
       try {
         const m = (await post({ type: "meta", dex: d.name })) as {
+          collateralToken?: number;
           universe?: Array<{ name: string; isDelisted?: boolean }>;
         };
-        for (const u of m.universe ?? [])
-          if (!u.isDelisted)
-            pairs.add(`${d.name.toUpperCase()}-${u.name.toUpperCase()}/USDC:USDC`);
+        // Superior deployments force stake_currency="USDC"; non-zero collateralToken
+        // dexes settle in USDH/USDE/USDT0 (listed in ccxt under /USDH:USDH etc.,
+        // never /USDC:USDC), so admitting them here would pass compile and drop
+        // the pair at Freqtrade startup.
+        if (typeof m.collateralToken === "number" && m.collateralToken !== 0)
+          continue;
+        const dexUpper = d.name.toUpperCase();
+        const colonPrefix = `${dexUpper}:`;
+        for (const u of m.universe ?? []) {
+          if (u.isDelisted) continue;
+          // Hyperliquid meta(dex) returns u.name already prefixed ("xyz:TSLA").
+          // Strip "<DEX>:" before joining with "-" so we emit "XYZ-TSLA/USDC:USDC"
+          // rather than "XYZ-XYZ:TSLA/USDC:USDC".
+          const rawUpper = u.name.toUpperCase();
+          const coin = rawUpper.startsWith(colonPrefix)
+            ? rawUpper.slice(colonPrefix.length)
+            : rawUpper;
+          pairs.add(`${dexUpper}-${coin}/USDC:USDC`);
+        }
       } catch {
         /* skip this dex */
       }
