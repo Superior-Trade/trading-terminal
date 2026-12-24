@@ -8,7 +8,7 @@ hosted, with a login and nothing to install. This document is for running your o
 
 ## Configuration
 
-`.env.example` documents 38 variables. **Two have no default:**
+`.env.example` documents 40 variables. **Two have no default:**
 
 | | |
 |---|---|
@@ -27,6 +27,7 @@ Everything else works unset. The ones people actually change:
 | `DATABASE_URL` | unset → embedded | See below |
 | `NEXT_PUBLIC_FEATURE_LIGHTER_EXCHANGE` | `false` | Venue dropdown, Lighter markets and charts |
 | `SUPERIOR_TRADE_API_URL` | `https://api.superior.trade` | A hosted service. Leave it alone |
+| `ASSETFEED_API_KEY` | unset → off | Optional [AssetFeed](https://assetfeed.com/market-data/api?utm_source=github&utm_medium=pr&utm_campaign=integrations&utm_content=trading-terminal) crowd mentions and sentiment as context for ranking setups. Daily, delayed, not a trading signal. `ASSETFEED_DAYS` sets the history asked for (7 by default) |
 
 Analytics (`POSTHOG_KEY`), error reporting (`SENTRY_DSN`) and Google Analytics
 (`NEXT_PUBLIC_GA_ID`) are all off unless set. Unset means no network call is made — not

@@ -171,6 +171,7 @@ function summarizeToolParts(parts: LoosePart[]): string | undefined {
   if (bits.length) return `Chart · ${bits.join(" · ")}`;
   if (count("suggest_plan")) return "Detect";
   if (count("market_pulse")) return "Market pulse";
+  if (count("crowd_pulse")) return "Crowd attention";
   if (count("update_plan")) return "Plan updated";
   if (count("backtest_run")) return "Backtest · Superior infra";
   if (count("deploy_strategy")) return "Deploy · Superior infra";

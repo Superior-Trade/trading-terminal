@@ -17,6 +17,7 @@ import { INDICATOR_TIER_DIGEST } from "../../../lib/indicator-tiers";
 import { SIZING_RUBRIC } from "../../../lib/sizing-rubric";
 import { stalePlanWarnings } from "../../../lib/chart-delta";
 import { marketContext } from "../../../lib/market-context";
+import { crowdAttention } from "../../../lib/assetfeed";
 import { buildOrderflowDigest, footprintEnabled } from "../../../lib/orderflow-digest";
 import { RESPONSE_STYLE } from "../../../lib/response-style";
 import { METRICS_HONESTY } from "../../../lib/metrics-honesty";
@@ -231,12 +232,16 @@ export async function POST(req: Request) {
     // Detect turns pre-fetch the market pulse IN PARALLEL with memory —
     // ~0.7s of HL calls here saves the agent an entire tool round-trip
     // (model step + continuation request) before the first plan appears.
-    const [memory, pulse, ofDigest] = await Promise.all([
+    const [memory, pulse, ofDigest, crowd] = await Promise.all([
       renderMemory(user.id, convId),
       body.detect === true && cc?.symbol
         ? marketContext(cc.symbol).catch(() => null)
         : Promise.resolve(null),
       ofOn ? buildOrderflowDigest(cc?.symbol, cc?.timeframe).catch(() => null) : Promise.resolve(null),
+      // Null without ASSETFEED_API_KEY, so the context is then unchanged.
+      body.detect === true && cc?.symbol
+        ? crowdAttention(cc.symbol)
+        : Promise.resolve(null),
     ]);
     // Deterministic staleness: trendline-sourced plan levels whose anchors no
     // longer match any live drawing (user deleted/moved it) get flagged —
@@ -261,6 +266,9 @@ export async function POST(req: Request) {
         ? `=== MARKET PULSE (pre-fetched for ${cc?.symbol} — do NOT call market_pulse for this symbol) ===\n${pulse.text.trim()}`
         : "",
       ofDigest ?? "",
+      crowd
+        ? `=== CROWD ATTENTION (AssetFeed, optional — do NOT call crowd_pulse for this symbol) ===\n${crowd}`
+        : "",
       // The user edits the chart freely BETWEEN turns — spell out what
       // changed since the agent last saw it, or it keeps reasoning about
       // drawings that no longer exist.

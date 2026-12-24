@@ -154,7 +154,7 @@ npm run dev                    # → http://localhost:3200
 No database to provision, no login screen. An embedded Postgres
 writes to `./.data/` and migrates itself on first boot.
 
-`.env.example` documents 38 variables. Those two are the only ones without a working
+`.env.example` documents 40 variables. Those two are the only ones without a working
 default.
 
 > [!NOTE]
