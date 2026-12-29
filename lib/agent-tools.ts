@@ -2,6 +2,7 @@ import { tool } from "ai";
 import { z } from "zod";
 import { buildAssetList } from "./market-universe.mjs";
 import { marketContext } from "./market-context";
+import { assetFeedEnabled, crowdAttention } from "./assetfeed";
 import { migrateDeploymentRecord } from "./plan-records";
 import { validateStrategySafety, fixTaLibFloatParams } from "./freqtrade-guard";
 import {
@@ -360,6 +361,25 @@ export function serverTools(getKey: () => Promise<string>) {
           : { error: `no derivatives data for ${input.symbol}` };
       },
     }),
+
+    // Offered only with a key, so without one the agent's tool set is unchanged.
+    ...(assetFeedEnabled()
+      ? {
+          crowd_pulse: tool({
+            description:
+              "Optional crowd attention for a coin or an xyz equity: daily mention count against its recent level, and a sentiment index (AssetFeed; delayed, not live). Extra context when comparing setups, never a trading signal or a source of levels. Skip it when a CROWD ATTENTION block for the symbol is already in context.",
+            inputSchema: z.object({
+              symbol: z.string().describe("chart pair, e.g. 'BTC/USD' or 'xyz:TSLA'"),
+            }),
+            execute: async (input) => {
+              const crowd = await crowdAttention(input.symbol);
+              return crowd
+                ? { crowd }
+                : { error: `no crowd data for ${input.symbol}` };
+            },
+          }),
+        }
+      : {}),
 
     screen_markets: tool({
       description:
