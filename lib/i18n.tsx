@@ -265,6 +265,10 @@ const DICT: Record<string, { en: string; zh: string }> = {
     en: "Solana to Arbitrum",
     zh: "從 Solana 到 Arbitrum",
   },
+  depositBnbBridge: {
+    en: "Binance-Peg USDC on BNB Smart Chain to Arbitrum",
+    zh: "從 BNB 智慧鏈將 Binance-Peg USDC 跨鏈至 Arbitrum",
+  },
   depositBridgeFees: {
     en: "Compare USDC quotes on Bitpont (new tab). Bitpont may charge a fee. Check the minimum received. From Solana, enter your linked wallet’s Arbitrum 0x address as the recipient.",
     zh: "在 Bitpont 比較 USDC 報價（另開分頁）。Bitpont 可能收取費用。請確認最低到帳金額。從 Solana 跨鏈時，請填入已連結錢包在 Arbitrum 上的 0x 收款地址。",

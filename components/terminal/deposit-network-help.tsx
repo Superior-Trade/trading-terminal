@@ -53,6 +53,14 @@ export function DepositNetworkHelp({ info }: { info: DepositInfo }) {
             >
               {t("depositSolanaBridge")}
             </a>
+            <a
+              href="https://www.bitpont.com/bridge/evm-56/usdc/arbitrum/usdc/#bridgeTicket"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="py-2 underline underline-offset-2"
+            >
+              {t("depositBnbBridge")}
+            </a>
           </div>
         </div>
       )}
