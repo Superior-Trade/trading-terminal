@@ -249,6 +249,22 @@ const DICT: Record<string, { en: string; zh: string }> = {
     en: "USDC on Arbitrum One only — other assets or chains will be lost",
     zh: "僅限 Arbitrum One 網路的 USDC — 其他資產或鏈上轉入將遺失",
   },
+  depositOtherNetwork: {
+    en: "Have USDC on another network?",
+    zh: "USDC 在其他網路上嗎？",
+  },
+  depositOtherNetworkSteps: {
+    en: "Bridge to your own linked wallet first. Do not use the deposit address above as the bridge recipient. Wait for native USDC on Arbitrum One (not USDC.e), then send it from your linked wallet to the address above. Keep ETH on Arbitrum for gas.",
+    zh: "請先跨鏈到您自己已連結的錢包，切勿將上方入金地址用作跨鏈收款地址。確認 Arbitrum One 上的原生 USDC（非 USDC.e）到帳後，再從已連結的錢包轉至上方地址。請在 Arbitrum 保留 ETH 支付手續費。",
+  },
+  depositBaseBridge: {
+    en: "Compare Base to Arbitrum USDC routes on Bitpont (new tab)",
+    zh: "在 Bitpont 比較從 Base 到 Arbitrum 的 USDC 路線（另開分頁）",
+  },
+  depositBridgeFees: {
+    en: "Bitpont may charge a fee. Check the recipient, fees and minimum received.",
+    zh: "Bitpont 可能收取費用。請核對收款地址、費用及最低到帳金額。",
+  },
   depositWaiting: { en: "Waiting for USDC…", zh: "等待 USDC 到帳…" },
   depositArrived: {
     en: "≈${amt} received — confirming on-chain…",
