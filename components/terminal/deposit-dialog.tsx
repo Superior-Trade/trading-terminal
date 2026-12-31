@@ -28,11 +28,7 @@ import {
   usdcBalanceAtoms,
 } from "../../lib/arbitrum";
 import { pushInboxNotice } from "./inbox";
-
-interface DepositInfo {
-  wallet_address: string;
-  eip681: string;
-}
+import { DepositNetworkHelp, type DepositInfo } from "./deposit-network-help";
 
 // Product-recommended minimum deposit (launch policy). Shown up front as the
 // deposit floor. The on-chain bridge still credits anything above the HL
@@ -310,6 +306,8 @@ function CryptoPanel({
           {t("depositMinNote").replace("{min}", String(MIN_DEPOSIT_USDC))}
         </div>
       </div>
+
+      {phase === "idle" && <DepositNetworkHelp key={info.wallet_address} info={info} />}
 
       {/* Live status */}
       <div className="flex items-center gap-2 font-mono text-[11.5px]">
