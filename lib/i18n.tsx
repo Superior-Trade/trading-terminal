@@ -258,12 +258,16 @@ const DICT: Record<string, { en: string; zh: string }> = {
     zh: "請先跨鏈到您自己已連結的錢包，切勿將上方入金地址用作跨鏈收款地址。確認 Arbitrum One 上的原生 USDC（非 USDC.e）到帳後，再從已連結的錢包轉至上方地址。請在 Arbitrum 保留 ETH 支付手續費。",
   },
   depositBaseBridge: {
-    en: "Compare Base to Arbitrum USDC routes on Bitpont (new tab)",
-    zh: "在 Bitpont 比較從 Base 到 Arbitrum 的 USDC 路線（另開分頁）",
+    en: "Base to Arbitrum",
+    zh: "從 Base 到 Arbitrum",
+  },
+  depositSolanaBridge: {
+    en: "Solana to Arbitrum",
+    zh: "從 Solana 到 Arbitrum",
   },
   depositBridgeFees: {
-    en: "Bitpont may charge a fee. Check the recipient, fees and minimum received.",
-    zh: "Bitpont 可能收取費用。請核對收款地址、費用及最低到帳金額。",
+    en: "Compare USDC quotes on Bitpont (new tab). Bitpont may charge a fee. Check the minimum received. From Solana, enter your linked wallet’s Arbitrum 0x address as the recipient.",
+    zh: "在 Bitpont 比較 USDC 報價（另開分頁）。Bitpont 可能收取費用。請確認最低到帳金額。從 Solana 跨鏈時，請填入已連結錢包在 Arbitrum 上的 0x 收款地址。",
   },
   depositWaiting: { en: "Waiting for USDC…", zh: "等待 USDC 到帳…" },
   depositArrived: {

@@ -34,17 +34,27 @@ export function DepositNetworkHelp({ info }: { info: DepositInfo }) {
       </summary>
       <p className="mt-2">{t("depositOtherNetworkSteps")}</p>
       {process.env.NEXT_PUBLIC_DEPOSIT_BRIDGE === "bitpont" && (
-        <p className="mt-2">
-          <a
-            href="https://www.bitpont.com/bridge/base/usdc/arbitrum/usdc/#bridgeTicket"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-lime-300 underline underline-offset-2"
-          >
-            {t("depositBaseBridge")}
-          </a>{" "}
-          {t("depositBridgeFees")}
-        </p>
+        <div className="mt-2">
+          <p>{t("depositBridgeFees")}</p>
+          <div className="flex flex-wrap gap-x-4 text-lime-300">
+            <a
+              href="https://www.bitpont.com/bridge/base/usdc/arbitrum/usdc/#bridgeTicket"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="py-2 underline underline-offset-2"
+            >
+              {t("depositBaseBridge")}
+            </a>
+            <a
+              href="https://www.bitpont.com/bridge/solana/usdc/arbitrum/usdc/#bridgeTicket"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="py-2 underline underline-offset-2"
+            >
+              {t("depositSolanaBridge")}
+            </a>
+          </div>
+        </div>
       )}
     </details>
   );

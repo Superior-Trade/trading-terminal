@@ -39,14 +39,20 @@ describe("Arbitrum deposit guidance", () => {
     expect(render()).not.toContain("href=");
   });
 
-  it("offers a fixed, recipient-free quote in both languages when enabled", () => {
+  it("offers only fixed Base and Solana quotes to Arbitrum in both languages", () => {
     vi.stubEnv("NEXT_PUBLIC_HL_NETWORK", "mainnet");
     vi.stubEnv("NEXT_PUBLIC_DEPOSIT_BRIDGE", "bitpont");
     for (const lang of ["en", "zh"] as const) {
       const html = render({}, lang);
       expect(html).toContain(lang === "en" ? "may charge a fee" : "可能收取費用");
-      expect(html).toContain('href="https://www.bitpont.com/bridge/base/usdc/arbitrum/usdc/#bridgeTicket"');
-      expect(html).toContain('rel="noopener noreferrer"');
+      expect(Array.from(html.matchAll(/href="([^"]+)"/g), match => match[1])).toEqual([
+        "https://www.bitpont.com/bridge/base/usdc/arbitrum/usdc/#bridgeTicket",
+        "https://www.bitpont.com/bridge/solana/usdc/arbitrum/usdc/#bridgeTicket",
+      ]);
+      expect(html.match(/rel="noopener noreferrer"/g)).toHaveLength(2);
+      expect(html.match(/target="_blank"/g)).toHaveLength(2);
+      expect(html).toContain(lang === "en" ? "Solana to Arbitrum" : "從 Solana 到 Arbitrum");
+      expect(html).toContain(lang === "en" ? "Arbitrum 0x address" : "0x 收款地址");
       expect(html).not.toContain(wallet);
       expect(html).not.toMatch(/<details[^>]*\bopen\b/);
     }
